@@ -1,0 +1,114 @@
+/* Icon Slider Styles */
+.section-alt {
+  background-color: var(--color-bg-alt, #f9fafb);
+  padding: 80px 0;
+}
+
+.icon-slider-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 40px 0;
+  margin-top: 20px;
+  /* soft mask for fade effect at edges */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+.icon-slider-track {
+  display: flex;
+  width: max-content;
+  animation: slideLeft 25s linear infinite;
+  /* Pause on hover to allow the user to easily look at the icons */
+  animation-play-state: running;
+}
+
+.icon-slider-track:hover {
+  animation-play-state: paused;
+}
+
+.icon-slider-group {
+  display: flex;
+  gap: 60px;
+  padding-right: 60px; /* matches gap to make loop seamless */
+}
+
+@keyframes slideLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Exact width of one group since we have 3 identical groups */
+    transform: translateX(-33.333333%);
+  }
+}
+
+.icon-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  /* Prevent interaction bugs during sliding */
+  will-change: transform;
+}
+
+.icon-slide:hover {
+  transform: translateY(-10px);
+}
+
+.icon-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--color-surface-solid, #ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 38px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04); /* soft floaty shadow */
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+  border: 1px solid var(--color-border, #f0f0f0);
+}
+
+.icon-slide:hover .icon-circle {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  transform: scale(1.05); /* very soft scale up */
+}
+
+.icon-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary, #1a1a1a);
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+/* Optional responsive adjustments */
+@media (max-width: 768px) {
+  .icon-slider-group {
+    gap: 40px;
+    padding-right: 40px;
+  }
+  .icon-circle {
+    width: 70px;
+    height: 70px;
+    font-size: 30px;
+  }
+  .icon-name {
+    font-size: 14px;
+  }
+}

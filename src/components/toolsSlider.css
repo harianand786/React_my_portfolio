@@ -1,0 +1,195 @@
+.toolsSlider {
+  --tools-bg: #fbfbfc;
+  --tools-surface: #ffffff;
+  --tools-text: #0f172a;
+  --tools-muted: rgba(15, 23, 42, 0.65);
+  --tools-border: rgba(15, 23, 42, 0.08);
+  --tools-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --tools-shadow-hover: 0 18px 45px rgba(15, 23, 42, 0.12);
+  --tools-radius: 18px;
+  --tools-duration: 28s;
+
+  background: var(--tools-bg);
+  padding: clamp(56px, 7vw, 92px) 0;
+}
+
+.toolsSlider__container {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.toolsSlider__header {
+  text-align: center;
+  margin-bottom: clamp(26px, 3.5vw, 38px);
+}
+
+.toolsSlider__title {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--tools-text);
+  font-size: clamp(26px, 3.6vw, 40px);
+  line-height: 1.1;
+}
+
+.toolsSlider__subtitle {
+  margin: 12px auto 0;
+  max-width: 62ch;
+  color: var(--tools-muted);
+  font-size: clamp(14px, 1.6vw, 16px);
+  line-height: 1.65;
+}
+
+.toolsSlider__viewport {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 0;
+  border-radius: calc(var(--tools-radius) + 8px);
+}
+
+/* Gradient fade edges (optional enhancement) */
+.toolsSlider__viewport::before,
+.toolsSlider__viewport::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(26px, 6vw, 70px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.toolsSlider__viewport::before {
+  left: 0;
+  background: linear-gradient(to right, var(--tools-bg), rgba(251, 251, 252, 0));
+}
+
+.toolsSlider__viewport::after {
+  right: 0;
+  background: linear-gradient(to left, var(--tools-bg), rgba(251, 251, 252, 0));
+}
+
+.toolsSlider__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  animation: toolsSlider-marquee var(--tools-duration) linear infinite;
+}
+
+/* Pause on hover */
+.toolsSlider__viewport:hover .toolsSlider__track {
+  animation-play-state: paused;
+}
+
+.toolsSlider__group {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding-right: 16px; /* matches gap for seamless wrap */
+}
+
+@keyframes toolsSlider-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.toolsSlider__card {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  min-width: clamp(180px, 22vw, 240px);
+  background: var(--tools-surface);
+  border: 1px solid var(--tools-border);
+  border-radius: var(--tools-radius);
+  box-shadow: var(--tools-shadow);
+  transform: translate3d(0, 0, 0);
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.toolsSlider__card:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: var(--tools-shadow-hover);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.toolsSlider__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    120% 120% at 30% 30%,
+    rgba(15, 23, 42, 0.04),
+    rgba(15, 23, 42, 0.02)
+  );
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.toolsSlider__logoInner {
+  --tools-accent: #3b82f6;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.9);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--tools-accent) 22%, #ffffff),
+    color-mix(in srgb, var(--tools-accent) 8%, #ffffff)
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+}
+
+.toolsSlider__name {
+  color: var(--tools-text);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 768px) {
+  .toolsSlider__group {
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .toolsSlider__card {
+    grid-template-columns: 40px 1fr;
+    padding: 12px 14px;
+    min-width: 165px;
+  }
+
+  .toolsSlider__logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .toolsSlider__logoInner {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolsSlider__track {
+    animation: none;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
